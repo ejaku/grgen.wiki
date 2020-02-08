@@ -1,0 +1,98 @@
+== Feature ideas for GrGen ==
+
+During the last years, we concentrated on completing the languages so only few features are left in this regard.
+This allows to implement IDE integrations and editors without fear of having to support many and/or complex upcoming changes.
+Moreover, we concentrated on completing the core with its runtime and code generation.
+This allows to port GrGen to other platforms (with copy-paste-adapt) without fear of having to support many and/or complex upcoming changes.
+The remaining code generation features and language features would be nice to have,
+but the IDE integrations, editors, and additional backends would be more beneficial in our eyes.
+
+=== Visual Studio Integration ===
+Write a syntax-highlighting and auto-completion plugin for GrGen (based on its grammar and scoping rules).
+Considerable effort, but a distinct component with few dependencies and a rather low amount of expected future changes.
+
+=== JAVA backend ===
+Port the C# backend and the runtime to JAVA, offer it additionally to the .NET backend.
+This should be not very difficult because the languages are so similar and no advanced libraries are used,
+but it'll be a huge effort (several 10k lines of code).
+
+=== Eclipse Integration ===
+Write a syntax-highlighting and auto-complete plugin for GrGen. (Only makes sense after a JAVA backend is available.)
+
+=== C++ backend ===
+Port the C# backend and the runtime to C++, offer it additionally to the .NET backend.
+A huge effort, and difficult for the untyped graph global variables, because they are handled by typeof/reflection.
+So they are to be left out, or the GrGen C++ backend must implement type tags on its own for value types.
+
+=== Graphical rule editor ===
+A rule editor that allows to build rules graphically.
+Has to read the textual rule language as input, and write the textual rule language as output.
+Huge effort, but a distinct component with few dependencies.
+
+=== Optimized graph implementation using strict connection assertions ===
+Introduce strict connection assertions which must always hold.
+Generate for these edges references in the nodes instead of wiring the elements in the ringlists commonly employed by GrGen.
+Some nodes/edges could be handled outside the ringlists, which would be considerably more memory efficient,
+and would allow for a handling of lists and trees in GrGen without a performance penality
+(GrGen is outstandingly efficient for attributed multi-graphs, but less so for less general models/parts).
+Huge effort, will render code considerably more complex (a lot more case distinctions will be needed),
+requires considerable knowledge of matcher generation - but this feature would remove the last minus regarding performance compared to traditional programming languages.
+
+=== Separate compilation ===
+Compile included/used files separately, only the ones that changed since the last run.
+(Worthwhile because compilation times for large projects are considerable.)
+Huge effort. Would require output modularization, and storing/reading some intermediate format with the information needed from the precompiled files. 
+(Additional difficulty: Some optimizations of the GrGen backend depend on whole-world knowledge.)
+
+=== Type handling in backend refactoring ===
+The string-based type handling in the .NET backend code generator is scruffy. Some explicit type representation would be more adequate.
+Considerable effort.
+
+=== Package handling refactoring ===
+Packages were implemented late during development and in a way that gets the job done. Some more explicit representation in some parts instead of the strings would be more adequate.
+Considerable effort.
+
+=== Conditional compilation ===
+An "#if flag" construct for the rule language to decide which parts to compile, depending on defines given by command line parameters.
+
+=== Profiling information for graph comparison ===
+If the profile flag is set, generate graph isomorphy checking code counting up a search step variable.
+
+=== Parallel grs import/export ===
+To speed up importing of large data sets; export a graph to multiple files containing parts, import them by several threads.
+(Via a master file containing includes of the parts.)
+
+=== Creation pattern templates ===
+A (sub)pattern declared on the RHS of a modify block is instantiated into the graph. 
+This is limited to its direct content, disregarding nested and subpatterns.
+So only fixed shapes can be instantiated. 
+This could be extended/generalized with dynamic control, to some more general template patterns, that allow to build complex structures.
+Templates to use for creating (sub)graphs, recursively, dynamically controlled.
+Templates to use for creating graphs, with recursion controlled by some if-condition querying a runtime value.
+Considerable effort and design work.
+
+=== Syntactic sugar for iterated paths ===
+A new language construct x -:T+-> y that allows to match an iterated path concisely (maybe in an extended version that allows to specify a sequence of edge types (regular path expression)).
+Lowered in the compiler frontend to a supattern containing an edge in an optional part and the needed parameter passing, and a call of it.
+Should be only done when the optimization below saves us the cost of the open tasks pushdown.
+
+=== Optimized subpattern matching ===
+A static analysis to detect situations where the subpattern matching tasks stack is not needed cause it will contain always only one entry (matching a linear structure, e.g. an iterated path, without enclosing subpatterns).
+Use the results of the analysis to generate code using only the call stack.
+Requires considerable knowledge of the pushdown machine.
+
+=== Yield, extended version ===
+Yield to return values from subpatterns/alternatives and use them as input.
+Allow to use the yielded elements as input to subpatterns, implemented by linking the task objects.
+So a subpattern can return a found element and a further subpattern can start from there.
+Requires delicate changes at the core of the pattern matcher, medium effort but difficult to get right,
+requires very considerable knowledge of the pushdown machine.
+
+=== All/One-of backtracking brackets ===
+<<{r,s};seq>> so one can try the matches of a set of rules, not only one rule as of now.
+Flattens the by-now needed nesting of multiple rules, with multiple backtracking angles, one in the other.
+
+=== GrGen in GrGen ===
+Build a GrGen.NET graph in the ANTLR semantic actions and from then on use GrGen to compile GrGen rules into C# code. 
+Huge effort. Conceptually different, so bears some risk that certain things need to be done twice,
+cause an initial approach derived from the original code does not work well.
