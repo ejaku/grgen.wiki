@@ -88,10 +88,6 @@ So a subpattern can return a found element and a further subpattern can start fr
 Requires delicate changes at the core of the pattern matcher, medium effort but difficult to get right,
 requires very considerable knowledge of the pushdown machine.
 
-=== All/One-of backtracking brackets ===
-<<{r,s};seq>> so one can try the matches of a set of rules, not only one rule as of now.
-Flattens the by-now needed nesting of multiple rules, with multiple backtracking angles, one in the other.
-
 === GrGen in GrGen ===
 Build a GrGen.NET graph in the ANTLR semantic actions and from then on use GrGen to compile GrGen rules into C# code. 
 Huge effort. Conceptually different, so bears some risk that certain things need to be done twice,
