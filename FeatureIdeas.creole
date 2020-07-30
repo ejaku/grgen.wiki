@@ -91,6 +91,9 @@ requires very considerable knowledge of the pushdown machine.
 === Improved filter debugability ===
 Introduce OnFiltered event (separate OnMatched into pre-match and post-match/match lookahead and match events), so the effects of filters can be debugged, and extend the debugger in detailed mode so that the matched parts before and after filtering are displayed (2 step match display where needed). Maybe support debugging of queries used to compute arguments for rule applications. Maybe general improved subrule debuggability (so the effects of queries/array accumulation functions can be investigated).
 
+=== Match class/query support ===
+Maybe some additional query capabilities, improved match class handling. Non-feature: dynamically computed types - all types used must be known beforehand (programming system with static typing and explicit/named types).
+
 === GrGen in GrGen ===
 Build a GrGen.NET graph in the ANTLR semantic actions and from then on use GrGen to compile GrGen rules into C# code. 
 Huge effort. Conceptually different, so bears some risk that certain things need to be done twice,
