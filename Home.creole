@@ -13,5 +13,4 @@ It typically outperforms competing tools, while offering more expressive languag
 
 Further information and the binary distribution downloads are available here: [[http://www.grgen.net|www.grgen.net]]
 
-GrGen is in maintenance mode since version 4.4, bugs will be fixed and questions will be answered, but no new features will be implemented by its original authors anymore.
-Yet, code is welcome, esp. code realizing one of the feature ideas listed here: [[FeatureIdeas|FeatureIdeas]].
+In case you want to participate, you may take a look at the feature ideas listed here: [[FeatureIdeas|FeatureIdeas]].
