@@ -94,6 +94,9 @@ Introduce OnFiltered event (separate OnMatched into pre-match and post-match/mat
 === Match class/query support ===
 Maybe some additional graph querying capabilities, improved match class handling. Non-feature: dynamically computed types - all types used must be known beforehand (programming system with static typing and explicit/named types, matching based on statically known patterns, not on query expressions).
 
+=== Nested generic types ===
+Would allow for more general computations. Not to be supported in the graph/model. Questionable for a graph pattern matching based domain specific language (reine lehre: mit graphen modellieren - allerdings ist die zu eingeschränkt).
+
 === GrGen in GrGen ===
 Build a GrGen.NET graph in the ANTLR semantic actions and from then on use GrGen to compile GrGen rules into C# code. 
 Huge effort. Conceptually different, so bears some risk that certain things need to be done twice,
