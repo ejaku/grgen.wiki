@@ -7,6 +7,12 @@ This allows to port GrGen to other platforms (with copy-paste-adapt) without fea
 The remaining code generation features and language features would be nice to have,
 but the IDE integrations, editors, and additional backends would be more beneficial in our eyes.
 
+=== Target 6.6 ===
+Usability improvements (Compiler/Shell messages to the user. Debugger).
+Usability at API level (source level debugging).
+Processing of match classes by procedures (programmed complex query-result).
+Maybe: Functional programming improvements (less required state in computations) (plus multi-graph workflows).
+
 === Visual Studio Integration ===
 Write a syntax-highlighting and auto-completion plugin for GrGen (based on its grammar and scoping rules).
 Considerable effort, but a distinct component with few dependencies and a rather low amount of expected future changes.
