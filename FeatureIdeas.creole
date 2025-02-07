@@ -19,6 +19,11 @@ Visualize the complete rule, i.e. in addition to the LHS also the RHS, would req
 
 == Feature ideas for GrGen ==
 
+=== Improved graph visualization integration ===
+Adding of subgraphs into the graph on user request. 
+Potentially new visualization configuration/layout options.
+Further integration of the behavior with the visual rendering would be possible.
+
 === Basic standalone IDE ===
 Rendering the project layout based on the files and folders, supplying textual editors with language support. Maybe a language server could be used towards this purpose. And supporting project execution with the GGrShell.
 
@@ -79,6 +84,13 @@ An "#if flag" construct for the rule language to decide which parts to compile, 
 
 === Profiling information for graph comparison ===
 If the profile flag is set, generate graph isomorphy checking code counting up a search step variable.
+
+=== Trigger procedures ===
+Database-like stored procedures that fire upon trigger events. 
+Could support nested graphs/the interplay of subgraphs with the host graph.
+
+=== Improved durability support ===
+Some API support for automatic replaying of recorded logs upon a crash. Should be a simple way to ensure durability (which makes sense as a local feature - even more so for a real database server, but such one would be beyond scope - GrGen can be seen as a local graph-based data-mining database, though).
 
 === Parallel grs import/export ===
 To speed up importing of large data sets; export a graph to multiple files containing parts, import them by several threads.
