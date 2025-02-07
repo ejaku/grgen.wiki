@@ -1,21 +1,36 @@
+== Planned upcoming features in GrGen ==
+
+=== Nested graph support ===
+Introduce a model declaration so that graph elements point to their graph and a graphof() operator returning it. Some technical changes in graph backend needed.
+
+=== Improved attribute index support ===
+Add attribute index querying functions to the rule language (and sequence language).
+Add basic multi-index querying supporting spatial queries.
+
+=== GGrShell ===
+Implement a WindowsForms based GrShell with improved debugging support, that is capable of operating the WindowsForms/MSAGL debugger without freezing.
+Should be also usable as a lib/form in an own GUI application.
+
+=== Improved GUI / debugger ===
+The new WindowsForms components could be extended by a lot of new features utilizing the newly added MSAGL graph visualization library, e.g. graphical model display in form of inheritance trees/graphs (based on the model assembly), rule pattern visualization (based on the rules assembly), sequence abstract syntax graphs showing variable reading/writing instead of only a syntax tree, support for sequence expressions and computations as tree/graph elements instead of only text components.
+
+=== Improved GUI / debugger, ctd. ===
+Visualize the complete rule, i.e. in addition to the LHS also the RHS, would require an extension of the frontend to also emit the rewrite pattern.
+
 == Feature ideas for GrGen ==
 
-During the last years, we concentrated on completing the languages so only few features are left in this regard.
-This allows to implement IDE integrations and editors without fear of having to support many and/or complex upcoming changes.
-Moreover, we concentrated on completing the core with its runtime and code generation.
-This allows to port GrGen to other platforms (with copy-paste-adapt) without fear of having to support many and/or complex upcoming changes.
-The remaining code generation features and language features would be nice to have,
-but the IDE integrations, editors, and additional backends would be more beneficial in our eyes.
+=== Basic standalone IDE ===
+Rendering the project layout based on the files and folders, supplying textual editors with language support. Maybe a language server could be used towards this purpose. And supporting project execution with the GGrShell.
 
-=== Target 6.6 ===
-Usability improvements (Compiler/Shell messages to the user. Debugger).
-Usability at API level (source level debugging).
-Processing of match classes by procedures (programmed complex query-result).
-Maybe: Functional programming improvements (less required state in computations) (plus multi-graph workflows).
-
-=== Visual Studio Integration ===
-Write a syntax-highlighting and auto-completion plugin for GrGen (based on its grammar and scoping rules).
+=== Language Server Support (Visual Studio Code) ===
+Write a syntax-highlighting and auto-completion plugin for GrGen (based on its grammar and scoping rules, for the the model language, the rules language, the sequences language, the shell language).
 Considerable effort, but a distinct component with few dependencies and a rather low amount of expected future changes.
+Maybe possible re-using the available grammars, building the language AST, which is then queried via the language server interface.
+Unclear what kind of support for incremental parsing is needed.
+https://microsoft.github.io/language-server-protocol/
+
+=== Visual Studio Integration===
+Write a Visual Studio plugin with support for GrGen files in a C# project.
 
 === JAVA backend ===
 Port the C# backend and the runtime to JAVA, offer it additionally to the .NET backend.
@@ -23,11 +38,11 @@ This should be not very difficult because the languages are so similar and no ad
 but it'll be a huge effort (several 10k lines of code).
 
 === Eclipse Integration ===
-Write a syntax-highlighting and auto-complete plugin for GrGen. (Only makes sense after a JAVA backend is available.)
+Write a syntax-highlighting and auto-complete plugin for GrGen. (Makes some sense with C# support in Eclipse, quite a lot when a JAVA backend is available.)
 
 === C++ backend ===
 Port the C# backend and the runtime to C++, offer it additionally to the .NET backend.
-A huge effort, and difficult for the untyped graph global variables, because they are handled by typeof/reflection.
+A huge effort, and difficult for the untyped graph global variables, because they are handled by typeof/reflection (for the normal class types, RTTI would do the job).
 So they are to be left out, or the GrGen C++ backend must implement type tags on its own for value types.
 
 === Graphical rule editor ===
@@ -42,7 +57,8 @@ Some nodes/edges could be handled outside the ringlists, which would be consider
 and would allow for a handling of lists and trees in GrGen without a performance penality
 (GrGen is outstandingly efficient for attributed multi-graphs, but less so for less general models/parts).
 Huge effort, will render code considerably more complex (a lot more case distinctions will be needed),
-requires considerable knowledge of matcher generation - but this feature would remove the last minus regarding performance compared to traditional programming languages.
+requires considerable knowledge of matcher generation - but this feature would remove the last minus regarding performance compared to traditional programming languages. 
+Added normal classes instead. I don't think this is a mere optimization, but a different way of programming and should be treated differently.
 
 === Separate compilation ===
 Compile included/used files separately, only the ones that changed since the last run.
