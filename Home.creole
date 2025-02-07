@@ -1,6 +1,6 @@
 == Description ==
 
-The Graph Rewrite Generator [[http://www.grgen.net|GrGen.NET]] is a programming productivity tool that allows you to work at the abstraction level of graph-based representations.
+The Graph Rewrite Generator GrGen.NET is a programming productivity tool that allows you to work at the abstraction level of graph-based representations.
 Graph representations are typically employed in engineering (designs, blueprints), model transformation (models), computer linguistics (syntax graphs, semantic nets), or compiler construction (intermediate representations, program graphs) -- but a graph is maybe the most natural representation of the data of your domain, too?
 
 GrGen.NET offers intuitive and expressive domain specific languages for graph representation processing, with modular rules and declarative graph pattern matching and rewriting at its core.
@@ -11,6 +11,6 @@ and a debugger that allows you to inspect the graphs and the matched patterns vi
 GrGen features an optimized implementation that keeps the costs of the increased level of abstraction small.
 It typically outperforms competing tools, while offering more expressive languages and way better development support.
 
-Further information and the binary distribution downloads are available here: [[http://www.grgen.net|www.grgen.net]]
+Further information and the binary distribution downloads are available here: [[https://www.grgen.de|www.grgen.de]] (old page: [[http://www.grgen.net|www.grgen.net]])
 
 In case you want to participate, you may take a look at the feature ideas listed here: [[FeatureIdeas|FeatureIdeas]].
