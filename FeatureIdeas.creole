@@ -28,6 +28,12 @@ Adding of subgraphs into the graph on user request.
 New visualization configuration/layout directives. Potentially dedicated languages/files.
 Further integration of the behavior with the visual rendering would be possible.
 
+=== Extended automated tests ===
+While the language features are quite well covered by compiler (frontend/smoke/error message) and shell-execution-effect (semantic/function/backend) tests, i.e. integration tests, their implementing modules are lacking unit tests (e.g. the scheduler would be an excellent target for unit tests).
+Furthermore, the debugger is completely lacking automated tests (unit/gui tests).
+The effects of optimizations are also not automatically detected/well covered.
+(For the frontend, JUnit would make sense, for the backend MSTest could be used, but for consistency reasons, NUnit would make more sense.)
+
 === Basic standalone IDE ===
 Rendering the project layout based on the files and folders, supplying textual editors with language support. Maybe a language server could be used towards this purpose. And supporting project execution with the GGrShell.
 
@@ -61,12 +67,6 @@ For effort reasons (also preventing "duplication"), these are only available in 
 === Compiled sequences debugging ===
 Emit a sequence tree also for compiled sequences, and use that one in debugging (instead of the directly generated code).
 Would offer a much better debugging experience than subrule debugging (the actions/sequences part).
-
-=== Extended automated tests ===
-While the language features are quite well covered by compiler (frontend/smoke/error message) and shell-execution-effect (semantic/function/backend) tests, i.e. integration tests, their implementing modules are lacking unit tests (e.g. the scheduler would be an excellent target for unit tests).
-Furthermore, the debugger is completely lacking automated tests (unit/gui tests).
-The effects of optimizations are also not automatically detected/well covered.
-(For the frontend, JUnit would make sense, for the backend MSTest could be used, but for consistency reasons, NUnit would make more sense.)
 
 === Graphical rule editor ===
 A rule editor that allows to build rules graphically.
