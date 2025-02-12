@@ -16,7 +16,7 @@ The new WindowsForms components could be extended by a lot of new features utili
 
 === Improved GUI / debugger, ctd. ===
 Visualize the complete rule, i.e. in addition to the LHS also the RHS, would require an extension of the frontend to also emit the rewrite pattern.
-Visualize the match structure in form of a parse tree (GrGen.NET generates a top-down backtracking star graph grammar parser/pair star graph grammar transducer out of the constructs from its nested patterns/subpatterns language, guided by the matched terminals i.e. graph elements, and the lookahead you specify with application conditions) - also: visualize the grammar structure of the generated parser / the nested patterns/subpatterns language.
+Visualize the match structure in form of a parse tree (GrGen.NET generates a top-down backtracking (context-free) star graph grammar parser/pair star graph grammar transducer out of the constructs from its nested patterns/subpatterns language acting as nonterminals, guided by the matched terminals i.e. graph elements, and the lookahead you specify with application conditions) - also: visualize the grammar structure of the generated parser / the nested patterns/subpatterns language.
 
 === Sequence completions ===
 Added syntactic sugar.
@@ -68,22 +68,6 @@ Has to read the textual rule language as input, and write the textual rule langu
 Huge effort, but a distinct component with few dependencies.
 (Also a graphical model editor or a graphical rule control language editor would make sense, but would be less benefitial.)
 
-=== Optimized graph implementation using strict connection assertions ===
-Introduce strict connection assertions which must always hold.
-Generate for these edges references in the nodes instead of wiring the elements in the ringlists commonly employed by GrGen.
-Some nodes/edges could be handled outside the ringlists, which would be considerably more memory efficient,
-and would allow for a handling of lists and trees in GrGen without a performance penality
-(GrGen is outstandingly efficient for attributed multi-graphs, but less so for less general models/parts).
-Huge effort, will render code considerably more complex (a lot more case distinctions will be needed),
-requires considerable knowledge of matcher generation - but this feature would remove the last minus regarding performance compared to traditional programming languages. 
-Added normal classes instead. I don't think this is a mere optimization, but a different way of programming and should be treated differently.
-
-=== Separate compilation ===
-Compile included/used files separately, only the ones that changed since the last run.
-(Worthwhile because compilation times for large projects are considerable.)
-Huge effort. Would require output modularization, and storing/reading some intermediate format with the information needed from the precompiled files. 
-(Additional difficulty: Some optimizations of the GrGen backend depend on whole-world knowledge.)
-
 === Type handling in backend refactoring ===
 The string-based type handling in the .NET backend code generator is scruffy. Some explicit type representation would be more adequate.
 Considerable effort.
@@ -91,9 +75,6 @@ Considerable effort.
 === Package handling refactoring ===
 Packages were implemented late during development and in a way that gets the job done. Some more explicit representation in some parts instead of the strings would be more adequate.
 Considerable effort.
-
-=== Conditional compilation ===
-An "#if flag" construct for the rule language to decide which parts to compile, depending on defines given by command line parameters.
 
 === Profiling information for graph comparison ===
 If the profile flag is set, generate graph isomorphy checking code counting up a search step variable.
@@ -146,6 +127,25 @@ Introduce OnFiltered event (separate OnMatched into pre-match and post-match/mat
 
 === Match class/query support ===
 Maybe some additional graph querying capabilities, improved match class handling. Non-feature: dynamically computed types - all types used must be known beforehand (programming system with static typing and explicit/named types, matching based on statically known patterns, not on query expressions). Maybe some LINQ-integration is possible API-wise.
+
+=== Conditional compilation ===
+An "#if flag" construct for the rule language to decide which parts to compile, depending on defines given by command line parameters.
+
+=== Optimized graph implementation using strict connection assertions ===
+Introduce strict connection assertions which must always hold.
+Generate for these edges references in the nodes instead of wiring the elements in the ringlists commonly employed by GrGen.
+Some nodes/edges could be handled outside the ringlists, which would be considerably more memory efficient,
+and would allow for a handling of lists and trees in GrGen without a performance penality
+(GrGen is outstandingly efficient for attributed multi-graphs, but less so for less general models/parts).
+Huge effort, will render code considerably more complex (a lot more case distinctions will be needed),
+requires considerable knowledge of matcher generation - but this feature would remove the last minus regarding performance compared to traditional programming languages. 
+Added normal classes instead. I don't think this is a mere optimization, but a different way of programming and should be treated differently.
+
+=== Separate compilation ===
+Compile included/used files separately, only the ones that changed since the last run.
+(Worthwhile because compilation times for large projects are considerable.)
+Huge effort. Would require output modularization, and storing/reading some intermediate format with the information needed from the precompiled files. 
+(Additional difficulty: Some optimizations of the GrGen backend depend on whole-world knowledge.)
 
 === Nested generic types ===
 Would allow for more general computations. Not to be supported in the graph/model. Questionable for a graph pattern matching based domain specific language. With object classes much less needed. (Die reine Lehre sagt natürlich: mit Graphen modellieren - allerdings ist die zu eingeschränkt...).
