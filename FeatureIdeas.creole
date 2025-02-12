@@ -16,6 +16,7 @@ The new WindowsForms components could be extended by a lot of new features utili
 
 === Improved GUI / debugger, ctd. ===
 Visualize the complete rule, i.e. in addition to the LHS also the RHS, would require an extension of the frontend to also emit the rewrite pattern.
+Visualize the match structure in form of a parse tree (GrGen.NET generates a top-down backtracking star graph grammar parser/pair star graph grammar transducer out of the constructs from its nested patterns/subpatterns language, guided by the matched terminals i.e. graph elements, and the lookahead you specify with application conditions).
 
 === Sequence completions ===
 Added syntactic sugar.
@@ -134,7 +135,7 @@ Yield to return values from subpatterns/alternatives and use them as input.
 Allow to use the yielded elements as input to subpatterns, implemented by linking the task objects.
 So a subpattern can return a found element and a further subpattern can start from there.
 Requires delicate changes at the core of the pattern matcher, medium effort but difficult to get right,
-requires very considerable knowledge of the pushdown machine.
+requires very considerable knowledge of the pushdown machine (carrying out the graph parsing; it should be possible to increase the power in direction of the adaptive star grammars).
 
 === Improved filter debugability ===
 Introduce OnFiltered event (separate OnMatched into pre-match and post-match/match lookahead and match events), so the effects of filters can be debugged, and extend the debugger in detailed mode so that the matched parts before and after filtering are displayed (2 step match display where needed). Maybe support debugging of queries used to compute arguments for rule applications. Maybe general improved subrule debuggability (so the effects of queries/array accumulation functions can be investigated).
