@@ -16,7 +16,7 @@ The new WindowsForms components could be extended by a lot of new features utili
 
 === Improved GUI / debugger, ctd. ===
 Visualize the complete rule, i.e. in addition to the LHS also the RHS, would require an extension of the frontend to also emit the rewrite pattern.
-Visualize the match structure in form of a parse tree (GrGen.NET generates a top-down backtracking star graph grammar parser/pair star graph grammar transducer out of the constructs from its nested patterns/subpatterns language, guided by the matched terminals i.e. graph elements, and the lookahead you specify with application conditions).
+Visualize the match structure in form of a parse tree (GrGen.NET generates a top-down backtracking star graph grammar parser/pair star graph grammar transducer out of the constructs from its nested patterns/subpatterns language, guided by the matched terminals i.e. graph elements, and the lookahead you specify with application conditions) - also: visualize the grammar structure of the generated parser / the nested patterns/subpatterns language.
 
 === Sequence completions ===
 Added syntactic sugar.
