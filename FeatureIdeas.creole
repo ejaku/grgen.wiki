@@ -17,6 +17,9 @@ The new WindowsForms components could be extended by a lot of new features utili
 === Improved GUI / debugger, ctd. ===
 Visualize the complete rule, i.e. in addition to the LHS also the RHS, would require an extension of the frontend to also emit the rewrite pattern.
 
+=== Sequence completions ===
+Added syntactic sugar.
+
 == Feature ideas for GrGen ==
 
 === Improved graph visualization integration ===
@@ -34,26 +37,31 @@ Maybe possible re-using the available grammars, building the language AST, which
 Unclear what kind of support for incremental parsing is needed.
 https://microsoft.github.io/language-server-protocol/
 
-=== Visual Studio Integration===
+=== Visual Studio Integration ===
 Write a Visual Studio plugin with support for GrGen files in a C# project.
 
-=== JAVA backend ===
-Port the C# backend and the runtime to JAVA, offer it additionally to the .NET backend.
-This should be not very difficult because the languages are so similar and no advanced libraries are used,
-but it'll be a huge effort (several 10k lines of code).
+=== Compiler Integration ===
+C# language integration based on Roslyn - The .NET Compiler Platform.
+This allows for a much better integration than what is available on API level - the first goal to get right.
+A proof-of-concept precursor was available for the Mono Compiler with G# https://grgen.de/doc/da_kroll.pdf
+(Or maybe the other way round, embedding of C# in the domain-specific rule language of GrGen...)
 
-=== Eclipse Integration ===
-Write a syntax-highlighting and auto-complete plugin for GrGen. (Makes some sense with C# support in Eclipse, quite a lot when a JAVA backend is available.)
+=== Strategies with a state frame ===
+Extend transient classes by the ability to contain callable sequences (in addition to functions and procedures).
+I.e. allow to encapsulate control programs with their corrsponding state into one unit, and support object-oriented programming with them (as of now, a sequence may receive a transient class object with a parameter for this purpose).
+Potential add-on in the interpreted sequences of the actions/the GrShell: extension sequences similar to extension methods, that would allow to also dynamically extend the statically known and compiled transient classes with sequences, object oriented programming with inheritance would not be possible this way, only "external" object-based programming.
+(Changes to the overloading of the symbol this would be needed...)
 
-=== C++ backend ===
-Port the C# backend and the runtime to C++, offer it additionally to the .NET backend.
-A huge effort, and difficult for the untyped graph global variables, because they are handled by typeof/reflection (for the normal class types, RTTI would do the job).
-So they are to be left out, or the GrGen C++ backend must implement type tags on its own for value types.
+=== Sequence computations language completion ===
+The sequence computations language lacks control flow constructs.
+For effort reasons (also preventing "duplication"), these are only available in the sequences, requiring ugly syntax and a break to the sequences in order to get back to the sequence computations if a computation is to be controlled.
+(The constructs from the rule language with their distinction into expressions and statements are to be taken as examples/ideals, the constructs from the sequences proper with a boolean return plus side-effects are less well suited).
 
 === Graphical rule editor ===
 A rule editor that allows to build rules graphically.
 Has to read the textual rule language as input, and write the textual rule language as output.
 Huge effort, but a distinct component with few dependencies.
+(Also a graphical model editor or a graphical rule control language editor would make sense, but would be less benefitial.)
 
 === Optimized graph implementation using strict connection assertions ===
 Introduce strict connection assertions which must always hold.
@@ -129,7 +137,20 @@ Introduce OnFiltered event (separate OnMatched into pre-match and post-match/mat
 Maybe some additional graph querying capabilities, improved match class handling. Non-feature: dynamically computed types - all types used must be known beforehand (programming system with static typing and explicit/named types, matching based on statically known patterns, not on query expressions).
 
 === Nested generic types ===
-Would allow for more general computations. Not to be supported in the graph/model. Questionable for a graph pattern matching based domain specific language (reine lehre: mit graphen modellieren - allerdings ist die zu eingeschränkt).
+Would allow for more general computations. Not to be supported in the graph/model. Questionable for a graph pattern matching based domain specific language. With object classes much less needed. (Die reine Lehre sagt natürlich: mit Graphen modellieren - allerdings ist die zu eingeschränkt...).
+
+=== Eclipse Integration ===
+Write a syntax-highlighting and auto-complete plugin for GrGen. (Makes some sense with C# support in Eclipse, quite a lot when a JAVA backend is available.)
+
+=== JAVA backend ===
+Port the C# backend and the runtime to JAVA, offer it additionally to the .NET backend.
+This should be not very difficult because the languages are so similar and no advanced libraries are used,
+but it'll be a huge effort (several 10k lines of code).
+
+=== C++ backend ===
+Port the C# backend and the runtime to C++, offer it additionally to the .NET backend.
+A huge effort, and difficult for the untyped graph global variables, because they are handled by typeof/reflection (for the normal class types, RTTI would do the job).
+So they are to be left out, or the GrGen C++ backend must implement type tags on its own for value types.
 
 === GrGen in GrGen ===
 Build a GrGen.NET graph in the ANTLR semantic actions and from then on use GrGen to compile GrGen rules into C# code. 
