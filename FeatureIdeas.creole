@@ -24,7 +24,7 @@ Added syntactic sugar.
 
 === Improved graph visualization integration ===
 Adding of subgraphs into the graph on user request. 
-Potentially new visualization configuration/layout options.
+New visualization configuration/layout directives. Potentially dedicated languages/files.
 Further integration of the behavior with the visual rendering would be possible.
 
 === Basic standalone IDE ===
