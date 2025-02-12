@@ -58,6 +58,10 @@ The sequence computations language lacks control flow constructs.
 For effort reasons (also preventing "duplication"), these are only available in the sequences, requiring ugly syntax and a break to the sequences in order to get back to the sequence computations if a computation is to be controlled.
 (The constructs from the rule language with their distinction into expressions and statements are to be taken as examples/ideals, the constructs from the sequences proper with a boolean return plus side-effects are less well suited).
 
+=== Compiled sequences debugging ===
+Emit a sequence tree also for compiled sequences, and use that one in debugging (instead of the directly generated code).
+Would offer a much better debugging experience than subrule debugging (the actions/sequences part).
+
 === Graphical rule editor ===
 A rule editor that allows to build rules graphically.
 Has to read the textual rule language as input, and write the textual rule language as output.
@@ -109,7 +113,7 @@ To speed up importing of large data sets; export a graph to multiple files conta
 To be defined what exactly makes sense, constructors, non-graph pattern matching.
 
 === Parser integration ===
-To be investigated if some stumbling stones exist that make it difficult to build a GrGen-model graph representation from a parser generated from a language grammar, that is then operated upon by GrGen rules.
+To be investigated if some stumbling stones exist that make it difficult to build a GrGen-model graph representation from a parser generated from a grammar of a textual language, that is then operated upon by GrGen rules.
 
 === Creation pattern templates ===
 A (sub)pattern declared on the RHS of a modify block is instantiated into the graph. 
