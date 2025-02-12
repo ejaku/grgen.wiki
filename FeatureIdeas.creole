@@ -63,9 +63,10 @@ Emit a sequence tree also for compiled sequences, and use that one in debugging 
 Would offer a much better debugging experience than subrule debugging (the actions/sequences part).
 
 === Extended automated tests ===
-While the language features are quite well covered by compiler (frontend/smoke/error message) and shell-execution-effect (semantic/function/backend) tests,
-the debugger is lacking automated tests (unit/gui tests).
+While the language features are quite well covered by compiler (frontend/smoke/error message) and shell-execution-effect (semantic/function/backend) tests, i.e. integration tests, their implementing modules are lacking unit tests (e.g. the scheduler would be an excellent target for unit tests).
+Furthermore, the debugger is completely lacking automated tests (unit/gui tests).
 The effects of optimizations are also not automatically detected/well covered.
+(For the frontend, JUnit would make sense, for the backend MSTest could be used, but for consistency reasons, NUnit would make more sense.)
 
 === Graphical rule editor ===
 A rule editor that allows to build rules graphically.
