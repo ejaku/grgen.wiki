@@ -104,6 +104,12 @@ Some API support for automatic replaying of recorded logs upon a crash. Should b
 To speed up importing of large data sets; export a graph to multiple files containing parts, import them by several threads.
 (Via a master file containing includes of the parts.)
 
+=== Functional programming improvements ===
+To be defined what exactly makes sense, constructors, non-graph pattern matching.
+
+=== Parser integration ===
+To be investigated if some stumbling stones exist that make it difficult to build a GrGen-model graph representation from a parser generated from a language grammar, that is then operated upon by GrGen rules.
+
 === Creation pattern templates ===
 A (sub)pattern declared on the RHS of a modify block is instantiated into the graph. 
 This is limited to its direct content, disregarding nested and subpatterns.
@@ -134,7 +140,7 @@ requires very considerable knowledge of the pushdown machine.
 Introduce OnFiltered event (separate OnMatched into pre-match and post-match/match lookahead and match events), so the effects of filters can be debugged, and extend the debugger in detailed mode so that the matched parts before and after filtering are displayed (2 step match display where needed). Maybe support debugging of queries used to compute arguments for rule applications. Maybe general improved subrule debuggability (so the effects of queries/array accumulation functions can be investigated).
 
 === Match class/query support ===
-Maybe some additional graph querying capabilities, improved match class handling. Non-feature: dynamically computed types - all types used must be known beforehand (programming system with static typing and explicit/named types, matching based on statically known patterns, not on query expressions).
+Maybe some additional graph querying capabilities, improved match class handling. Non-feature: dynamically computed types - all types used must be known beforehand (programming system with static typing and explicit/named types, matching based on statically known patterns, not on query expressions). Maybe some LINQ-integration is possible API-wise.
 
 === Nested generic types ===
 Would allow for more general computations. Not to be supported in the graph/model. Questionable for a graph pattern matching based domain specific language. With object classes much less needed. (Die reine Lehre sagt natürlich: mit Graphen modellieren - allerdings ist die zu eingeschränkt...).
@@ -151,6 +157,9 @@ but it'll be a huge effort (several 10k lines of code).
 Port the C# backend and the runtime to C++, offer it additionally to the .NET backend.
 A huge effort, and difficult for the untyped graph global variables, because they are handled by typeof/reflection (for the normal class types, RTTI would do the job).
 So they are to be left out, or the GrGen C++ backend must implement type tags on its own for value types.
+
+=== Native programming support ===
+To be investigated if some ugly things exist when managed GrGen.NET is employed from native programmes via .NET/native interop, whether some things are ugly in marshalling, when being used from C++/CLI.
 
 === GrGen in GrGen ===
 Build a GrGen.NET graph in the ANTLR semantic actions and from then on use GrGen to compile GrGen rules into C# code. 
