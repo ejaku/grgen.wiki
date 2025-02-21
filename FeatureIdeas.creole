@@ -96,6 +96,9 @@ Some API support for automatic replaying of recorded logs upon a crash. Should b
 To speed up importing of large data sets; export a graph to multiple files containing parts, import them by several threads.
 (Via a master file containing includes of the parts.)
 
+=== Extended edge set returning functions ===
+Introduce xxxDirected and xxxUndirected functions, that return a set<Edge> and set<UEdge> respectively, in addition to the unsuffixed functions, that return a set<AEdge> (remove the distinction based on the requested edge type, causing differently typed edge sets to be returned).
+
 === Functional programming improvements ===
 To be defined what exactly makes sense, constructors, non-graph pattern matching.
 
