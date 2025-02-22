@@ -174,8 +174,8 @@ Port the C# backend and the runtime to JAVA, offer it additionally to the .NET b
 This should be not very difficult because the languages are so similar and no advanced libraries are used,
 but it'll be a huge effort (several 10k lines of code).
 
-=== Abolish Java frontend ===
-Alternatively to adding a JAVA backend it would make sense to have a GrGen.NET written entirely in C#, to get rid of the Java dependency (so it would only be needed in case a JAVA backend would be employed by the user).
+=== Replace Java frontend by C# frontend ===
+Alternatively to adding a JAVA backend it would make sense to rewrite the frontend to C# to have a GrGen.NET written entirely in C#, to get rid of the Java dependency (so it would only be needed in case a JAVA backend would be employed by the user).
 
 === C++ backend ===
 Port the C# backend and the runtime to C++, offer it additionally to the .NET backend.
