@@ -166,6 +166,9 @@ Would allow for more general computations. Not to be supported in the graph/mode
 So that all C# code that is executed at the runtime of the graph rewrite system is generated in the backend. 
 This means esp. to also emit the rewrite pattern (with the backend generating the graph rewriting code based on the difference in between the LHS pattern and the RHS pattern descriptions), but also the eval parts (as it already happens with the if and yield parts, causing quite some code duplication).
 
+=== Replace Java frontend (compiler) by C# frontend ===
+It would make sense to rewrite the frontend to C# to have a GrGen.NET written entirely in C#, to get rid of the Java dependency (so it would only be needed in case a JAVA backend/runtime would be employed by the user).
+
 === Eclipse Integration ===
 Write a syntax-highlighting and auto-complete plugin for GrGen. (Makes some sense with C# support in Eclipse, quite a lot when a JAVA backend is available.)
 
@@ -173,9 +176,6 @@ Write a syntax-highlighting and auto-complete plugin for GrGen. (Makes some sens
 Port the C# backend and the runtime to JAVA, offer it additionally to the .NET backend.
 This should be not very difficult because the languages are so similar and no advanced libraries are used,
 but it'll be a huge effort (several 10k lines of code).
-
-=== Replace Java frontend by C# frontend ===
-Alternatively to adding a JAVA backend it would make sense to rewrite the frontend to C# to have a GrGen.NET written entirely in C#, to get rid of the Java dependency (so it would only be needed in case a JAVA backend would be employed by the user).
 
 === C++ backend ===
 Port the C# backend and the runtime to C++, offer it additionally to the .NET backend.
