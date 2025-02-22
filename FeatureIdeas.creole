@@ -12,7 +12,7 @@ Implement a WindowsForms based GrShell with improved debugging support, that is 
 Should be also usable as a lib/form in an own GUI application.
 
 === Improved GUI / debugger ===
-The new WindowsForms components could be extended by a lot of new features utilizing the newly added MSAGL graph visualization library, e.g. graphical model display in form of inheritance trees/graphs (based on the model assembly), rule pattern visualization (based on the rules assembly), sequence abstract syntax graphs showing variable reading/writing instead of only a syntax tree, support for sequence expressions and computations as tree/graph elements instead of only text components.
+The new WindowsForms components could be extended by a lot of new features utilizing the newly added MSAGL graph visualization library, e.g. graphical model display in form of inheritance trees/graphs (based on the type information in the model assembly), rule pattern visualization (based on the pattern description from the rules assembly), sequence abstract syntax graphs showing variable reading/writing instead of only a syntax tree, support for sequence expressions and computations as tree/graph elements instead of only text components.
 
 === Improved GUI / debugger, ctd. ===
 Visualize the complete rule, i.e. in addition to the LHS also the RHS, would require an extension of the frontend to also emit the rewrite pattern.
@@ -74,6 +74,9 @@ Has to read the textual rule language as input, and write the textual rule langu
 Huge effort, but a distinct component with few dependencies.
 (Also a graphical model editor or a graphical rule control language editor would make sense, but would be less benefitial.)
 
+=== Code De-Duplication ===
+Some code duplication could be removed. E.g. code handling nodes and edges strictly separately could be unified with a common base for graph element handling (leaving only the differences to specialized code). But: code readability has priority over avoiding any duplication.
+
 === Type handling in backend refactoring ===
 The string-based type handling in the .NET backend code generator is scruffy. Some explicit type representation would be more adequate.
 Considerable effort.
@@ -96,7 +99,7 @@ Some API support for automatic replaying of recorded logs upon a crash. Should b
 To speed up importing of large data sets; export a graph to multiple files containing parts, import them by several threads.
 (Via a master file containing includes of the parts.)
 
-=== Extended edge set returning functions ===
+=== Extended edge set returning functions (return type based on name) ===
 Introduce xxxDirected and xxxUndirected functions, that return a set<Edge> and set<UEdge> respectively, in addition to the unsuffixed functions, that return a set<AEdge> (remove the distinction based on the requested edge type, causing differently typed edge sets to be returned).
 
 === Functional programming improvements ===
@@ -159,6 +162,10 @@ Huge effort. Would require output modularization, and storing/reading some inter
 === Nested generic types ===
 Would allow for more general computations. Not to be supported in the graph/model. Questionable for a graph pattern matching based domain specific language. With object classes much less needed. (Die reine Lehre sagt natürlich: mit Graphen modellieren - allerdings ist die zu eingeschränkt...).
 
+=== Only meta-information generation in the Java frontend ===
+So that all C# code that is executed at the runtime of the graph rewrite system is generated in the backend. 
+This means esp. to also emit the rewrite pattern (with the backend generating the graph rewriting code based on the difference in between the LHS pattern and the RHS pattern descriptions), but also the eval parts (as it already happens with the if and yield parts, causing quite some code duplication).
+
 === Eclipse Integration ===
 Write a syntax-highlighting and auto-complete plugin for GrGen. (Makes some sense with C# support in Eclipse, quite a lot when a JAVA backend is available.)
 
@@ -166,6 +173,9 @@ Write a syntax-highlighting and auto-complete plugin for GrGen. (Makes some sens
 Port the C# backend and the runtime to JAVA, offer it additionally to the .NET backend.
 This should be not very difficult because the languages are so similar and no advanced libraries are used,
 but it'll be a huge effort (several 10k lines of code).
+
+=== Abolish Java frontend ===
+Alternatively to adding a JAVA backend it would make sense to have a GrGen.NET written entirely in C#, to get rid of the Java dependency (so it would only be needed in case a JAVA backend would be employed by the user).
 
 === C++ backend ===
 Port the C# backend and the runtime to C++, offer it additionally to the .NET backend.
