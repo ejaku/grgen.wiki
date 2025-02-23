@@ -163,8 +163,8 @@ Huge effort. Would require output modularization, and storing/reading some inter
 Would allow for more general computations. Not to be supported in the graph/model. Questionable for a graph pattern matching based domain specific language. With object classes much less needed. (Die reine Lehre sagt natürlich: mit Graphen modellieren - allerdings ist die zu eingeschränkt...).
 
 === Only meta-information generation in the Java frontend ===
-So that all C# code that is executed at the runtime of the graph rewrite system is generated in the backend. 
-This means esp. to also emit the rewrite pattern (with the backend generating the graph rewriting code based on the difference in between the LHS pattern and the RHS pattern descriptions), but also the eval parts (as it already happens with the if and yield parts, causing quite some code duplication).
+So that all C# code that is executed at the runtime of the graph rewrite system is generated in the backend (regarding the actions, benefits regarding model generation are way less obvious). 
+This means esp. to also emit the rewrite pattern (with the backend generating the graph rewriting code based on the difference in between the LHS pattern and the RHS pattern descriptions), but also the eval parts (as it already happens with the if and yield parts, causing quite some code duplication). Would be more regular, allow for better debugging or even interpretation at runtime, and remove code duplication (it should be carried out as an intermediate step before multiple backends are targeted).
 
 === Replace Java frontend (compiler) by C# frontend ===
 It would make sense to rewrite the frontend to C# to have a GrGen.NET written entirely in C#, to get rid of the Java dependency (so it would only be needed in case a JAVA backend/runtime would be employed by the user).
