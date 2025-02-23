@@ -1,4 +1,4 @@
-== Planned upcoming features in GrGen ==
+== Planned upcoming features in GrGen (Roadmap) ==
 
 === Nested graph support ===
 Introduce a model declaration so that graph elements point to their graph and a graphof() operator returning it. Some technical changes in graph backend needed.
@@ -21,7 +21,7 @@ Visualize the match structure in form of a parse tree (GrGen.NET generates a top
 === Sequence completions ===
 Added syntactic sugar.
 
-== Feature ideas for GrGen ==
+== Feature ideas for GrGen (General TODOs) ==
 
 === Improved graph visualization integration ===
 Adding of subgraphs into the graph on user request. 
@@ -184,6 +184,9 @@ So they are to be left out, or the GrGen C++ backend must implement type tags on
 
 === Native programming support ===
 To be investigated if some ugly things exist when managed GrGen.NET is employed from native programmes via .NET/native interop, whether some things are ugly in marshalling, when being used from C++/CLI.
+
+=== Potential code size reduction ===
+Switch the parser of the frontend to ANTLR4 (could make sense as a software upgrade irrespective of further changes/code size reductions) and use the auto-generated AST instead of the manually built AST. Switch the compiler frontend to Scala (Kotlin), these languages should allow for a more concise compiler.
 
 === GrGen in GrGen ===
 Build a GrGen.NET graph in the ANTLR semantic actions and from then on use GrGen to compile GrGen rules into C# code. 
