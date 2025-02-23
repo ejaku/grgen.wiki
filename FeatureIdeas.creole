@@ -166,6 +166,9 @@ Would allow for more general computations. Not to be supported in the graph/mode
 So that all C# code that is executed at the runtime of the graph rewrite system is generated in the backend (regarding the actions, benefits regarding model generation are way less obvious). 
 This means esp. to also emit the rewrite pattern (with the backend generating the graph rewriting code based on the difference in between the LHS pattern and the RHS pattern descriptions), but also the eval parts (as it already happens with the if and yield parts, causing quite some code duplication). Would be more regular, allow for better debugging or even interpretation at runtime, and remove code duplication (it should be carried out as an intermediate step before multiple backends are targeted).
 
+=== More user friendly generated code ===
+So that the generated code can be debugged easier - of course debugging at the level of the GrGen-languages and the visual host graph/rule application display would be preferable, but being able to e.g. quickly find the routine of interest in the generated C#-code to inspect its execution in the C# debugger when using GrGen.NET from API level is also of help.
+
 === Replace Java frontend (compiler) by C# frontend ===
 It would make sense to rewrite the frontend to C# to have a GrGen.NET written entirely in C#, to get rid of the Java dependency (so it would only be needed in case a JAVA backend/runtime would be employed by the user).
 
