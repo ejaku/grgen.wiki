@@ -64,9 +64,10 @@ The sequence computations language lacks control flow constructs.
 For effort reasons (also preventing "duplication"), these are only available in the sequences, requiring ugly syntax and a break to the sequences in order to get back to the sequence computations if a computation is to be controlled.
 (The constructs from the rule language with their distinction into expressions and statements are to be taken as examples/ideals, the constructs from the sequences proper with a boolean return plus side-effects are less well suited).
 
-=== Compiled sequences debugging ===
-Emit a sequence tree also for compiled sequences, and use that one in debugging (instead of the directly generated code).
-Would offer a much better debugging experience than subrule debugging (the actions/sequences part).
+=== Improved debugging by interpretation ===
+Emit eval statement/expression representations and interpret these in the GrGen debugger, in addition to generating code directly out of them and executing that code.
+Esp. allow for compiled sequences debugging : emit a sequence tree also for the compiled sequences, and use that one in debugging by interpreting it (instead of the directly generated code, which is the better choice for execution outside of the GrGen debugger).
+Would offer a much better debugging experience than subrule debugging (the actions/sequences part of subrule debugging).
 
 === Graphical rule editor ===
 A rule editor that allows to build rules graphically.
