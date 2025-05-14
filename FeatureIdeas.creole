@@ -1,12 +1,5 @@
 == Planned upcoming features in GrGen (Roadmap) ==
 
-=== Nested graph support ===
-Introduce a model declaration so that graph elements point to their graph and a graphof() operator returning it. Some technical changes in graph backend needed.
-
-=== Improved attribute index support ===
-Add attribute index querying functions to the rule language (and sequence language).
-Add basic multi-index querying supporting spatial queries.
-
 === GGrShell ===
 Implement a WindowsForms based GrShell with improved debugging support, that is capable of operating the WindowsForms/MSAGL debugger without freezing.
 Should be also usable as a lib/form in an own GUI application.
@@ -17,6 +10,9 @@ The new WindowsForms components could be extended by a lot of new features utili
 === Improved GUI / debugger, ctd. ===
 Visualize the complete rule, i.e. in addition to the LHS also the RHS, would require an extension of the frontend to also emit the rewrite pattern.
 Visualize the match structure in form of a parse tree (GrGen.NET generates a top-down backtracking (context-free) star graph grammar parser/pair star graph grammar transducer out of the constructs from its nested patterns/subpatterns language acting as nonterminals, guided by the matched terminals i.e. graph elements, and the lookahead you specify with application conditions) - also: visualize the grammar structure of the generated parser / the nested patterns/subpatterns language.
+
+=== Rule language completions ===
+Support for a constructor.
 
 === Sequence completions ===
 Added syntactic sugar.
@@ -53,7 +49,7 @@ This allows for a much better integration than what is available on API level - 
 A proof-of-concept precursor was available for the Mono Compiler with G# https://grgen.de/doc/da_kroll.pdf
 (Or maybe the other way round, embedding of C# in the domain-specific rule language of GrGen...)
 
-=== Strategies with a state frame ===
+=== Sequences in transient classes (strategies with a state frame) ===
 Extend transient classes by the ability to contain callable sequences (in addition to functions and procedures).
 I.e. allow to encapsulate control programs with their corrsponding state into one unit, and support object-oriented programming with them (as of now, a sequence may receive a transient class object with a parameter for this purpose).
 Potential add-on in the interpreted sequences of the actions/the GrShell: extension sequences similar to extension methods, that would allow to also dynamically extend the statically known and compiled transient classes with sequences, object oriented programming with inheritance would not be possible this way, only "external" object-based programming.
@@ -95,6 +91,12 @@ Could support nested graphs/the interplay of subgraphs with the host graph.
 
 === Improved durability support ===
 Some API support for automatic replaying of recorded logs upon a crash. Should be a simple way to ensure durability (which makes sense as a local feature - even more so for a real database server, but such one would be beyond scope - GrGen can be seen as a local graph-based data-mining database, though).
+Another potential extension: serialization from/to a binary format.
+And another alternative durability improvement: implement a persistent graph, writing via ADO.NET to a relational database.
+Operating in the way of a write-through cache, with only an initial read but steady change writing (all matching/querying in-memory on the own data structures for performance reasons).
+Based on the graph model, and with change tracking/transaction support generated out of the language constructs.
+Can be seen as some kind of builtin ORM mapping.
+This way, some support for traditional three layer architectures would be available out of the box.
 
 === Parallel grs import/export ===
 To speed up importing of large data sets; export a graph to multiple files containing parts, import them by several threads.
