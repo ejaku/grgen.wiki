@@ -4,6 +4,15 @@
 Implement a WindowsForms based GrShell with improved debugging support, that is capable of operating the WindowsForms/MSAGL debugger without freezing.
 Should be also usable as a lib/form in an own GUI application.
 
+=== Improved durability support ===
+Some API support for automatic replaying of recorded logs upon a crash. Should be a simple way to ensure durability (which makes sense as a local feature - even more so for a real database server, but such one would be beyond scope - GrGen can be seen as a local graph-based data-mining database, though).
+Another potential extension: serialization from/to a binary format.
+And another alternative durability improvement: implement a persistent graph, writing via ADO.NET to a relational database.
+Operating in the way of a write-through cache, with only an initial read but steady change writing (all matching/querying in-memory on the own data structures for performance reasons).
+Based on the graph model, and with change tracking/transaction support generated out of the language constructs.
+Can be seen as some kind of builtin ORM mapping.
+This way, some support for traditional three layer architectures would be available out of the box.
+
 === Improved GUI / debugger ===
 The new WindowsForms components could be extended by a lot of new features utilizing the newly added MSAGL graph visualization library, e.g. graphical model display in form of inheritance trees/graphs (based on the type information in the model assembly), rule pattern visualization (based on the pattern description from the rules assembly), sequence abstract syntax graphs showing variable reading/writing instead of only a syntax tree, support for sequence expressions and computations as tree/graph elements instead of only text components.
 
@@ -18,15 +27,6 @@ Support for a constructor.
 Added syntactic sugar.
 
 == Feature ideas for GrGen (General TODOs) ==
-
-=== Improved durability support ===
-Some API support for automatic replaying of recorded logs upon a crash. Should be a simple way to ensure durability (which makes sense as a local feature - even more so for a real database server, but such one would be beyond scope - GrGen can be seen as a local graph-based data-mining database, though).
-Another potential extension: serialization from/to a binary format.
-And another alternative durability improvement: implement a persistent graph, writing via ADO.NET to a relational database.
-Operating in the way of a write-through cache, with only an initial read but steady change writing (all matching/querying in-memory on the own data structures for performance reasons).
-Based on the graph model, and with change tracking/transaction support generated out of the language constructs.
-Can be seen as some kind of builtin ORM mapping.
-This way, some support for traditional three layer architectures would be available out of the box.
 
 === Improved graph visualization integration ===
 Adding of subgraphs into the graph on user request. 
