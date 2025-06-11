@@ -19,10 +19,11 @@ Visualize the complete rule, i.e. in addition to the LHS also the RHS, would req
 Visualize the match structure in form of a parse tree (GrGen.NET generates a top-down backtracking (context-free) star graph grammar parser/pair star graph grammar transducer out of the constructs from its nested patterns/subpatterns language acting as nonterminals, guided by the matched terminals i.e. graph elements, and the lookahead you specify with application conditions) - also: visualize the grammar structure of the generated parser / the nested patterns/subpatterns language.
 
 === Rule language completions ===
-Support for a constructor.
+Support for a constructor (the semantics of C++ constructors when virtual inheritance is used could be applied).
+"Improve" the ugly duckling global variables.
 
 === Sequence completions ===
-Added syntactic sugar.
+Add control flow constructs and esp. loops to the sequence computations (only available in sequences proper as of now, requiring clumsy detours to the sequences above; syntactic sugar).
 
 == Feature ideas for GrGen (General TODOs) ==
 
@@ -96,6 +97,9 @@ If the profile flag is set, generate graph isomorphy checking code counting up a
 Database-like stored procedures that fire upon trigger events. 
 Could support nested graphs/the interplay of subgraphs with the host graph.
 
+=== Views ===
+Database-like views could be a declarative replacement for some imperative storages (saving the user from the need to update manually).
+
 === Improved durability support (redo log / binary format) ===
 Some API support for automatic replaying of recorded logs upon a crash. Should be a simple way to ensure durability (which makes sense as a local feature - even more so for a real database server, but such one would be beyond scope - GrGen can be seen as a local graph-based data-mining database, though).
 Another potential extension: serialization from/to a binary format.
@@ -126,6 +130,7 @@ Considerable effort and design work.
 A new language construct x -:T+-> y that allows to match an iterated path concisely (maybe in an extended version that allows to specify a sequence of edge types (regular path expression)).
 Lowered in the compiler frontend to a supattern containing an edge in an optional part and the needed parameter passing, and a call of it.
 Should be only done when the optimization below saves us the cost of the open tasks pushdown.
+(Alternative: a different implementation of reachable that isomorphy-locks the path matched.)
 
 === Optimized subpattern matching ===
 A static analysis to detect situations where the subpattern matching tasks stack is not needed cause it will contain always only one entry (matching a linear structure, e.g. an iterated path, without enclosing subpatterns).
