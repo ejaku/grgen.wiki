@@ -93,6 +93,10 @@ Considerable effort.
 === Profiling information for graph comparison ===
 If the profile flag is set, generate graph isomorphy checking code counting up a search step variable.
 
+=== Automatic usage of attribute indices in pattern matching ===
+Extend the scheduler to use attribute indices when benefitial.
+E.g. when an if{n.a;} attribute condition is given and a is covered by an attibute index, carry out an attribute index lookup of n by a, instead of fetching n from a type lookup or a connectedness following operation.
+
 === Trigger procedures ===
 Database-like stored procedures that fire upon trigger events. 
 Could support nested graphs/the interplay of subgraphs with the host graph.
