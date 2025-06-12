@@ -27,6 +27,9 @@ Add control flow constructs and esp. loops to the sequence computations (only av
 
 == Feature ideas for GrGen (General TODOs) ==
 
+=== Improved nested graph support ===
+TBD
+
 === Improved graph visualization integration ===
 Adding of subgraphs into the graph on user request. 
 New visualization configuration/layout directives. Potentially dedicated languages/files.
