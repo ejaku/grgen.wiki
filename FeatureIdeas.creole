@@ -201,7 +201,7 @@ This should be not very difficult because the languages are so similar and no ad
 but it'll be a huge effort (several 10k lines of code).
 
 === Support for different memory management models ===
-Supply two memory management models, a garbage collection and an explicit resource allocation/deallocation model (delete on objects needed for the latter, graph.add/rem are already available, a graph re-add could make sense in the former model), the former allows to run the latter highlighting programming errors, the latter can run in languages/environments without a garbage collector (and can offer further optimizations).
+Supply two memory management models, a garbage collection and an explicit resource allocation/deallocation model (delete on objects needed for the latter, graph.add/rem are already available, a graph re-add could make sense in the former model), the former allows to run the latter highlighting programming errors, the latter can run in languages/environments without a garbage collector (and can offer further optimizations). (Also clarify the semantics/usage of esp. node/edge references, maybe adding debugging helpers.)
 
 === C++ backend ===
 Port the C# backend and the runtime to C++, offer it additionally to the .NET backend.
