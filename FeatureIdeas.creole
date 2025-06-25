@@ -152,7 +152,7 @@ Yield to return values from subpatterns/alternatives and use them as input.
 Allow to use the yielded elements as input to subpatterns, implemented by linking the task objects.
 So a subpattern can return a found element and a further subpattern can start from there.
 Requires delicate changes at the core of the pattern matcher, medium effort but difficult to get right,
-requires very considerable knowledge of the pushdown machine (carrying out the graph parsing; it should be possible to increase the power in direction of the adaptive star grammars).
+requires very considerable knowledge of the pushdown machine (carrying out the graph parsing; it should be possible to increase the power in direction of the adaptive star grammars (an extension of the basic idea to use set/array of node parameters in subpatterns to capture the adaptive part instead of only a statically fixed number of node parameters capturing the star part)).
 
 === Improved filter debugability ===
 Introduce OnFiltered event (separate OnMatched into pre-match and post-match/match lookahead and match events), so the effects of filters can be debugged, and extend the debugger in detailed mode so that the matched parts before and after filtering are displayed (2 step match display where needed). Maybe support debugging of queries used to compute arguments for rule applications. Maybe general improved subrule debuggability (so the effects of queries/array accumulation functions can be investigated).
