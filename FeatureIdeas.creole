@@ -20,7 +20,7 @@ Visualize the match structure in form of a parse tree (GrGen.NET generates a top
 
 === Model language extensions ===
 Improve subgraph support by allowing graph crossing edges, and by allowing to define a graph valued attribute as nested subgraph.
-Improve graph typing by introducing graph classes (with attributes).
+Improve graph typing by introducing graph classes (with attributes; encapsulating data and actions).
 Add support for ordered edges.
 
 === Rule language completions/extensions ===
