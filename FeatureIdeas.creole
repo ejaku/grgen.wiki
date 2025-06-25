@@ -18,12 +18,12 @@ The new WindowsForms components could be extended by a lot of new features utili
 Visualize the complete rule, i.e. in addition to the LHS also the RHS, would require an extension of the frontend to also emit the rewrite pattern.
 Visualize the match structure in form of a parse tree (GrGen.NET generates a top-down backtracking (context-free) star graph grammar parser/pair star graph grammar transducer out of the constructs from its nested patterns/subpatterns language acting as nonterminals, guided by the matched terminals i.e. graph elements, and the lookahead you specify with application conditions) - also: visualize the grammar structure of the generated parser / the nested patterns/subpatterns language.
 
-=== Model language completions ===
+=== Model language extensions ===
 Improve subgraph support by allowing graph crossing edges, and by allowing to define a graph valued attribute as nested subgraph.
 Improve graph typing by introducing graph classes (with attributes).
 Add support for ordered edges.
 
-=== Rule language completions ===
+=== Rule language completions/extensions ===
 Add a constructor (the semantics of C++ constructors when virtual inheritance is used could be applied).
 "Improve" the ugly duckling global variables (environment variables).
 Introduce pattern matching and rewriting support for nested graphs with containment-declarations (old handling with switch-to and return-from subgraph is conceptually simple but too limited for many use cases).
@@ -33,7 +33,7 @@ The sequence computations language lacks control flow constructs.
 For effort reasons (also preventing "duplication"), these are only available in the sequences, requiring ugly syntax and a break to the sequences in order to get back to the sequence computations if a computation is to be controlled.
 (The constructs from the rule language with their distinction into expressions and statements are to be taken as examples/ideals, the constructs from the sequences proper with a boolean return plus side-effects are less well suited).
 
-=== Graph interface completions ===
+=== Graph interface completions/extensions ===
 Supply incident edge functions that return an ordered array instead of an unordered set; to be used with ordered edges.
 
 == Feature ideas for GrGen (General TODOs) ==
