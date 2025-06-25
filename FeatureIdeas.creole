@@ -25,11 +25,16 @@ Add support for ordered edges.
 
 === Rule language completions ===
 Add a constructor (the semantics of C++ constructors when virtual inheritance is used could be applied).
-"Improve" the ugly duckling global variables.
-Introduce pattern matching and rewriting support for nested graphs.
+"Improve" the ugly duckling global variables (environment variables).
+Introduce pattern matching and rewriting support for nested graphs with containment-declarations (old handling with switch-to and return-from subgraph is conceptually simple but too limited for many use cases).
 
-=== Sequence completions ===
-Add control flow constructs and esp. loops to the sequence computations (only available in the sequences proper as of now, requiring clumsy detours to the sequences above; syntactic sugar).
+=== Sequence computations language completion ===
+The sequence computations language lacks control flow constructs.
+For effort reasons (also preventing "duplication"), these are only available in the sequences, requiring ugly syntax and a break to the sequences in order to get back to the sequence computations if a computation is to be controlled.
+(The constructs from the rule language with their distinction into expressions and statements are to be taken as examples/ideals, the constructs from the sequences proper with a boolean return plus side-effects are less well suited).
+
+=== Graph interface completions ===
+Supply incident edge functions that return an ordered array instead of an unordered set; to be used with ordered edges.
 
 == Feature ideas for GrGen (General TODOs) ==
 
@@ -69,11 +74,6 @@ I.e. allow to encapsulate control programs with their corrsponding state into on
 Potential add-on in the interpreted sequences of the actions/the GrShell: extension sequences similar to extension methods, that would allow to also dynamically extend the statically known and compiled transient classes with sequences, object oriented programming with inheritance would not be possible this way, only "external" object-based programming.
 (Changes to the overloading of the symbol this would be needed...)
 
-=== Sequence computations language completion ===
-The sequence computations language lacks control flow constructs.
-For effort reasons (also preventing "duplication"), these are only available in the sequences, requiring ugly syntax and a break to the sequences in order to get back to the sequence computations if a computation is to be controlled.
-(The constructs from the rule language with their distinction into expressions and statements are to be taken as examples/ideals, the constructs from the sequences proper with a boolean return plus side-effects are less well suited).
-
 === Improved debugging by interpretation ===
 Emit eval statement/expression representations and interpret these in the GrGen debugger, in addition to generating code directly out of them and executing that code.
 Esp. allow for compiled sequences debugging : emit a sequence tree also for the compiled sequences, and use that one in debugging by interpreting it (instead of the directly generated code, which is the better choice for execution outside of the GrGen debugger).
@@ -103,12 +103,12 @@ If the profile flag is set, generate graph isomorphy checking code counting up a
 Extend the scheduler to use attribute indices when benefitial.
 E.g. when an if{n.a;} attribute condition is given and a is covered by an attibute index, carry out an attribute index lookup of n by a, instead of fetching n from a type lookup or a connectedness following operation.
 
-=== Trigger procedures ===
-Database-like stored procedures that fire upon trigger events. 
-Could support nested graphs/the interplay of subgraphs with the host graph.
-
 === Views ===
 Database-like views could be a declarative replacement for some imperative storages (saving the user from the need to update manually).
+
+=== Trigger procedures ===
+Database-like stored procedures that fire upon trigger events. 
+Could support nested graphs/the interplay of subgraphs with the host graph (could be used to implement graph wiring via semi-automatic maintenance of references of/into/out of otherwise unconnected graphs, but this is somewhat of a workaround, that is not of much relevance as soon as pattern matching support for nested graphs with graph crossing edges was added directly).
 
 === Improved durability support (redo log / binary format) ===
 Some API support for automatic replaying of recorded logs upon a crash. Should be a simple way to ensure durability (which makes sense as a local feature - even more so for a real database server, but such one would be beyond scope - GrGen can be seen as a local graph-based data-mining database, though).
@@ -171,7 +171,7 @@ and would allow for a handling of lists and trees in GrGen without a performance
 (GrGen is outstandingly efficient for attributed multi-graphs, but less so for less general models/parts).
 Huge effort, will render code considerably more complex (a lot more case distinctions will be needed),
 requires considerable knowledge of matcher generation - but this feature would remove the last minus regarding performance compared to traditional programming languages. 
-Added normal classes instead. I don't think this is a mere optimization, but a different way of programming and should be treated differently.
+Added normal classes instead. I don't think this is a mere optimization, but a different way of programming and should be treated differently (an optimization implemented by a lowering step would be easier now, since object classes exist as targets). 
 
 === Separate compilation ===
 Compile included/used files separately, only the ones that changed since the last run.
