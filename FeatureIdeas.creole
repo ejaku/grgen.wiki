@@ -24,6 +24,7 @@ Improve graph typing by introducing graph classes (with attributes; encapsulatin
 Add support for ordered edges.
 
 === Rule language completions/extensions ===
+Add methods to object classes.
 Add a constructor (the semantics of C++ constructors when virtual inheritance is used could be applied).
 "Improve" the ugly duckling global variables (environment variables).
 Introduce pattern matching and rewriting support for nested graphs with containment-declarations (old handling with switch-to and return-from subgraph is conceptually simple but too limited for many use cases).
@@ -122,7 +123,7 @@ To speed up importing of large data sets; export a graph to multiple files conta
 Introduce xxxDirected and xxxUndirected functions, that return a set<Edge> and set<UEdge> respectively, in addition to the unsuffixed functions, that return a set<AEdge> (remove the distinction based on the requested edge type, causing differently typed edge sets to be returned).
 
 === Functional programming improvements ===
-To be defined what exactly makes sense, constructors, non-graph pattern matching.
+To be defined what exactly makes sense, constructors, non-graph pattern matching (of class object networks/structures, can be seen as port graphs).
 
 === Parser integration ===
 To be investigated if some stumbling stones exist that make it difficult to build a GrGen-model graph representation from a parser generated from a grammar of a textual language, that is then operated upon by GrGen rules.
