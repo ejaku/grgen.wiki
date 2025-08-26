@@ -86,6 +86,9 @@ Has to read the textual rule language as input, and write the textual rule langu
 Huge effort, but a distinct component with few dependencies.
 (Also a graphical model editor or a graphical rule control language editor would make sense, but would be less benefitial.)
 
+=== Functional programming improvements ===
+To be defined what exactly makes sense, constructors, deconstructors, non-graph pattern matching (of class object networks/structures, can be seen as port graphs).
+
 === Code De-Duplication ===
 Some code duplication could be removed. E.g. code handling nodes and edges strictly separately could be unified with a common base for graph element handling (leaving only the differences to specialized code). But: code readability has priority over avoiding any duplication.
 
@@ -121,9 +124,6 @@ To speed up importing of large data sets; export a graph to multiple files conta
 
 === Extended edge set returning functions (return type based on name) ===
 Introduce xxxDirected and xxxUndirected functions, that return a set<Edge> and set<UEdge> respectively, in addition to the unsuffixed functions, that return a set<AEdge> (remove the distinction based on the requested edge type, causing differently typed edge sets to be returned).
-
-=== Functional programming improvements ===
-To be defined what exactly makes sense, constructors, non-graph pattern matching (of class object networks/structures, can be seen as port graphs).
 
 === Parser integration ===
 To be investigated if some stumbling stones exist that make it difficult to build a GrGen-model graph representation from a parser generated from a grammar of a textual language, that is then operated upon by GrGen rules.
