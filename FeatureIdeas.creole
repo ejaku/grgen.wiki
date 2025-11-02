@@ -78,6 +78,10 @@ Potential add-on in the interpreted sequences of the actions/the GrShell: extens
 === Test sequences ===
 Carry through the command-query-separation (architecture with state-change events) that is ingrained in the languages with the separation into stateless/non-modifiying expressions and stateful/state-changing statements, abstracted into functions/procedures, or tests/rules (and pattern-matches/rewrites) through to the sequences by separating stateless sequences from the normal sequences (TODO: a named abstraction of the sequence expressions comprising pattern-matching based graph queries is maybe more worthwhile).
 
+=== Interface/Implementation separation ===
+A graph rewrite application should be capable to work against libGr alone, not knowing of lgspBackend (so that it could work with another backend, too -- this is an architectural requirement).
+This largely holds, but not completely. Some extension of the backend interface would be needed (and some internal changes, in types handling there are checks against concrete type names from the lgspBackend).
+
 === Improved debugging by interpretation ===
 Emit eval statement/expression representations and interpret these in the GrGen debugger, in addition to generating code directly out of them and executing that code.
 Esp. allow for compiled sequences debugging : emit a sequence tree also for the compiled sequences, and use that one in debugging by interpreting it (instead of the directly generated code, which is the better choice for execution outside of the GrGen debugger).
@@ -111,7 +115,7 @@ Extend the scheduler to use attribute indices when benefitial.
 E.g. when an if{n.a;} attribute condition is given and a is covered by an attibute index, carry out an attribute index lookup of n by a, instead of fetching n from a type lookup or a connectedness following operation.
 
 === Views ===
-Database-like views could be a declarative replacement for some imperative storages (saving the user from the need to update manually).
+Database-like views could be a declarative replacement for some imperative storages (saving the user from the need to update manually) (in a pattern-based language this means pre-materialized matches).
 
 === Trigger procedures ===
 Database-like stored procedures that fire upon trigger events. 
