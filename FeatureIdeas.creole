@@ -1,22 +1,15 @@
 == Planned upcoming features in GrGen (Roadmap) ==
 
-=== GGrShell ===
-Implement a WindowsForms based GrShell with improved debugging support, that is capable of operating the WindowsForms/MSAGL debugger without freezing.
-Should be also usable as a lib/form in an own GUI application.
-
-=== Improved durability support (ORM) ===
-Implement a persistent graph, writing via ADO.NET to a relational database.
-Operating in the way of a write-through cache, with only an initial read but steady change writing (all matching/querying in-memory on the own data structures for performance reasons).
-Based on the graph model, and with change tracking/transaction support generated out of the language constructs.
-Can be seen as some kind of builtin ORM mapping.
-This way, some support for traditional three layer architectures would be available out of the box.
-
 === Improved GUI / debugger ===
 The new WindowsForms components could be extended by a lot of new features utilizing the newly added MSAGL graph visualization library, e.g. graphical model display in form of inheritance trees/graphs (based on the type information in the model assembly), rule pattern visualization (based on the pattern description from the rules assembly), sequence abstract syntax graphs showing variable reading/writing instead of only a syntax tree, support for sequence expressions and computations as tree/graph elements instead of only text components.
+This/the GUI features could be implemented with agentic coding, accepting that these parts of the code may not be licenseable under LGPL (but may fall into the public domain) - the compiler and the runtime should be free of AI generated code.
 
 === Improved GUI / debugger, ctd. ===
 Visualize the complete rule, i.e. in addition to the LHS also the RHS, would require an extension of the frontend to also emit the rewrite pattern.
 Visualize the match structure in form of a parse tree (GrGen.NET generates a top-down backtracking (context-free) star graph grammar parser/pair star graph grammar transducer out of the constructs from its nested patterns/subpatterns language acting as nonterminals, guided by the matched terminals i.e. graph elements, and the lookahead you specify with application conditions) - also: visualize the grammar structure of the generated parser / the nested patterns/subpatterns language.
+
+=== Improved GGrShell ===
+Implement the ability to debug graph rewrite scripts line-by-line.
 
 === Model language extensions ===
 Improve subgraph support by allowing graph crossing edges, and by allowing to define a graph valued attribute as nested subgraph.
@@ -24,7 +17,6 @@ Improve graph typing by introducing graph classes (with attributes; encapsulatin
 Add support for ordered edges.
 
 === Rule language completions/extensions ===
-Add methods to object classes.
 Add a constructor (the semantics of C++ constructors when virtual inheritance is used could be applied).
 "Improve" the ugly duckling global variables (environment variables).
 Introduce pattern matching and rewriting support for nested graphs with containment-declarations (old handling with switch-to and return-from subgraph is conceptually simple but too limited for many use cases).
