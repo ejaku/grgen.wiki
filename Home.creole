@@ -1,15 +1,16 @@
 == Description ==
 
 The Graph Rewrite Generator GrGen.NET is a programming productivity tool that allows you to work at the abstraction level of graph-based representations.
-Graph representations are typically employed in engineering (designs, blueprints), model transformation (models), computer linguistics (syntax graphs, semantic nets), or compiler construction (intermediate representations, program graphs) -- but a graph is maybe the most natural representation of the data of your domain, too?
+Graph representations are typically employed in engineering (designs, blueprints), model transformation (models), computer linguistics (abstract syntax graphs, semantic nets, knowledge graphs), or compiler construction (intermediate representations, program graphs) -- but a graph is maybe the most natural representation of the data of your domain, too?
 
 GrGen.NET offers intuitive and expressive domain specific languages for graph representation processing, with modular rules and declarative graph pattern matching and rewriting at its core.
 The rules are brought to life by an optimizing compiler that adapts the pattern matchers to the characteristics of the host graph at hand,
-and a debugger that allows you to inspect the graphs and the matched patterns visually 
-(compared to chasing objects by following references in the debugger; or manual boilerplate coding of pattern matchers, manual extensive adaptations when changes are needed, and low level pointer structure fiddling).
+and a debugger that allows you to inspect the graphs, the matched patterns and the rewrites visually 
+(compared to chasing objects by following references in the debugger of a traditional programming language; or manual boilerplate coding of pattern matchers, extensive manual adaptations when changes are needed, or low level pointer structure fiddling).
 
 GrGen features an optimized implementation that keeps the costs of the increased level of abstraction small.
 It typically outperforms competing tools, while offering more expressive languages and way better development support.
+Its framework supplies advanced features like automatic graph persistence and visualization for free (features you may deliver with your own applications).
 
 Further information and the binary distribution downloads are available here: [[GrGen Homepage|https://www.grgen.de]] (old page: [[Old GrGen Homepage|http://www.grgen.net]])
 
