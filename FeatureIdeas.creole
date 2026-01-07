@@ -62,6 +62,9 @@ This allows for a much better integration than what is available on API level - 
 A proof-of-concept precursor was available for the Mono Compiler with G# https://grgen.de/doc/da_kroll.pdf
 (Or maybe the other way round, embedding of C# in the domain-specific rule language of GrGen...)
 
+=== Testability improvements ===
+Some test devices in the rule/computations language (its framework; even though scenario tests make more sense than unit tests TBD).
+
 === Sequences in transient classes (strategies with a state frame) ===
 Extend transient classes by the ability to contain callable sequences (in addition to functions and procedures).
 I.e. allow to encapsulate control programs with their corrsponding state into one unit, and support object-oriented programming with them (as of now, a sequence may receive a transient class object with a parameter for this purpose).
