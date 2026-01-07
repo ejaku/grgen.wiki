@@ -2,6 +2,7 @@
 
 === Improved GUI / debugger ===
 The new WindowsForms components could be extended by a lot of new features utilizing the newly added MSAGL graph visualization library, e.g. graphical model display in form of inheritance trees/graphs (based on the type information in the model assembly), rule pattern visualization (based on the pattern description from the rules assembly), sequence abstract syntax graphs showing variable reading/writing instead of only a syntax tree, support for sequence expressions and computations as tree/graph elements instead of only text components.
+Analogy: a graph database browser/workbench (an analogy working since the availability of the persistent graph).
 This/the GUI features could be implemented with agentic coding, accepting that these parts of the code may not be licenseable under LGPL (but may fall into the public domain) - the compiler and the runtime should be free of AI generated code.
 
 === Improved GUI / debugger, ctd. ===
@@ -53,7 +54,7 @@ Unclear what kind of support for incremental parsing is needed.
 https://microsoft.github.io/language-server-protocol/
 
 === Visual Studio Integration ===
-Write a Visual Studio plugin with support for GrGen files in a C# project.
+Write a Visual Studio plugin with support for GrGen files in a C# project (maybe also a Visual Studio Code plugin).
 
 === Compiler Integration ===
 C# language integration based on Roslyn - The .NET Compiler Platform.
@@ -69,6 +70,10 @@ Potential add-on in the interpreted sequences of the actions/the GrShell: extens
 
 === Test sequences ===
 Carry through the command-query-separation (architecture with state-change events) that is ingrained in the languages with the separation into stateless/non-modifiying expressions and stateful/state-changing statements, abstracted into functions/procedures, or tests/rules (and pattern-matches/rewrites) through to the sequences by separating stateless sequences from the normal sequences (TODO: a named abstraction of the sequence expressions comprising pattern-matching based graph queries is maybe more worthwhile).
+
+=== Activity diagrams ===
+Add activity diagrams as another rule control language.
+Benefit: conceptual integrity, all graph-based / visual.
 
 === Interface/Implementation separation ===
 A graph rewrite application should be capable to work against libGr alone, not knowing of lgspBackend (so that it could work with another backend, too -- this is an architectural requirement).
@@ -107,14 +112,14 @@ Extend the scheduler to use attribute indices when benefitial.
 E.g. when an if{n.a;} attribute condition is given and a is covered by an attibute index, carry out an attribute index lookup of n by a, instead of fetching n from a type lookup or a connectedness following operation.
 
 === Views ===
-Database-like views could be a declarative replacement for some imperative storages (saving the user from the need to update manually) (in a pattern-based language this means pre-materialized matches).
+Database-like views could be a declarative replacement for some imperative storages (saving the user from the need to update manually) (in a pattern-based language this means pre-materialized matches) (some kind of index).
 
 === Trigger procedures ===
 Database-like stored procedures that fire upon trigger events. 
-Could support nested graphs/the interplay of subgraphs with the host graph (could be used to implement graph wiring via semi-automatic maintenance of references of/into/out of otherwise unconnected graphs, but this is somewhat of a workaround, that is not of much relevance as soon as pattern matching support for nested graphs with graph crossing edges was added directly).
+Could support nested graphs/the interplay of subgraphs with the host graph (could be used to implement graph wiring via semi-automatic maintenance of references of/into/out of otherwise unconnected graphs, but this is somewhat of a questionable workaround, that is not of much relevance as soon as pattern matching support for nested graphs with graph crossing edges was added directly).
 
 === Improved durability support (redo log / binary format) ===
-Some API support for automatic replaying of recorded logs upon a crash. Should be a simple way to ensure durability (which makes sense as a local feature - even more so for a real database server, but such one would be beyond scope - GrGen can be seen as a local graph-based data-mining database, though).
+Some API support for automatic replaying of recorded logs upon a crash. Should be a simple way to ensure durability (which makes sense as a local feature - even more so for a real database server, but such one would be beyond scope - GrGen can be seen as a local graph-based data-mining database, though. Questionable whether this is really needed since the availability of the persistent graph).
 Another potential extension: serialization from/to a binary format.
 
 === Parallel grs import/export ===
@@ -214,6 +219,12 @@ To be investigated if some ugly things exist when managed GrGen.NET is employed 
 
 === Potential code size reduction ===
 Switch the parser of the frontend to ANTLR4 (could make sense as a software upgrade irrespective of further changes/code size reductions) and use the auto-generated AST instead of the manually built AST. Switch the compiler frontend to Scala (Kotlin), these languages should allow for a more concise compiler.
+
+=== MAUI ===
+When LINUX is supported, it could make sense to add MAUI versions of the WindowsForms components.
+
+=== Actors ===
+To implement distributed communicating graphs.
 
 === GrGen in GrGen ===
 Build a GrGen.NET graph in the ANTLR semantic actions and from then on use GrGen to compile GrGen rules into C# code. 
