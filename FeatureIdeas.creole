@@ -14,7 +14,7 @@ Implement the ability to debug graph rewrite scripts line-by-line.
 
 === Model language extensions ===
 Improve subgraph support by allowing graph crossing edges, and by allowing to define a graph valued attribute as nested subgraph.
-Improve graph typing by introducing graph classes (with attributes; encapsulating data and actions).
+Improve graph typing by introducing graph classes (with attributes; encapsulating data and actions; for improved data abstraction).
 Add support for ordered edges.
 
 === Rule language completions/extensions ===
@@ -78,8 +78,9 @@ Potential add-on in the interpreted sequences of the actions/the GrShell: extens
 Carry through the command-query-separation (architecture with state-change events) that is ingrained in the languages with the separation into stateless/non-modifiying expressions and stateful/state-changing statements, abstracted into functions/procedures, or tests/rules (and pattern-matches/rewrites) through to the sequences by separating stateless sequences from the normal sequences (TODO: a named abstraction of the sequence expressions comprising pattern-matching based graph queries is maybe more worthwhile).
 
 === Activity diagrams ===
-Add activity diagrams as another rule control language.
-Benefit: conceptual integrity, all graph-based / visual.
+Add activity diagrams as another rule control language (maybe similar to FUJABA that offers executable activity diagrams).
+Benefit: conceptual integrity, all graph-based / visual (activity diagrams specified by textual ascii-art, similar to the patterns from the rule language, with automatic visualization).
+(Data in graph form, data processing rules in graph form, rule control in graph form (execution semantics attached to a graph instead of to an abstract syntax tree).)
 
 === Interface/Implementation separation ===
 A graph rewrite application should be capable to work against libGr alone, not knowing of lgspBackend (so that it could work with another backend, too -- this is an architectural requirement).
@@ -93,7 +94,9 @@ Would offer a much better debugging experience than subrule debugging (the actio
 === Graphical rule editor ===
 A rule editor that allows to build rules graphically.
 Has to read the textual rule language as input, and write the textual rule language as output.
+To keep the manual layout, additional information has to be written (otherwise the automatic layout engine would decide about the "best" rendering).
 Huge effort, but a distinct component with few dependencies.
+(The GrGen-way/architecture is automatic layout, an analogy would be TeX (or webbrowser rendering) in contrast to a WYSIWYG editor. Graphs described textually, rendered visually.)
 (Also a graphical model editor or a graphical rule control language editor would make sense, but would be less benefitial.)
 
 === Functional programming improvements ===
