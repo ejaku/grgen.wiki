@@ -43,6 +43,9 @@ Furthermore, the debugger is completely lacking automated tests (unit/gui tests)
 The effects of optimizations are also not automatically detected/well covered.
 (For the frontend, JUnit would make sense, for the backend MSTest could be used, but for consistency reasons, NUnit would make more sense.)
 
+=== Testability improvements ===
+Some test devices in the rule/computations language (its framework, so that the user can test his/her specifications; even though scenario tests make more sense than unit tests TBD).
+
 === Basic standalone IDE ===
 Rendering the project layout based on the files and folders, supplying textual editors with language support. Maybe a language server could be used towards this purpose. And supporting project execution with the GGrShell.
 
@@ -61,9 +64,6 @@ C# language integration based on Roslyn - The .NET Compiler Platform.
 This allows for a much better integration than what is available on API level - the first goal to get right.
 A proof-of-concept precursor was available for the Mono Compiler with G# https://grgen.de/doc/da_kroll.pdf
 (Or maybe the other way round, embedding of C# in the domain-specific rule language of GrGen...)
-
-=== Testability improvements ===
-Some test devices in the rule/computations language (its framework; even though scenario tests make more sense than unit tests TBD).
 
 === Sequences in transient classes (strategies with a state frame) ===
 Extend transient classes by the ability to contain callable sequences (in addition to functions and procedures).
