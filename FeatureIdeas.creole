@@ -44,7 +44,10 @@ The effects of optimizations are also not automatically detected/well covered.
 (For the frontend, JUnit would make sense, for the backend MSTest could be used, but for consistency reasons, NUnit would make more sense.)
 
 === Testability improvements ===
-Some test devices in the rule/computations language (its framework, so that the user can test his/her specifications; even though scenario tests make more sense than unit tests TBD).
+Some test devices in the rule/computations language (written through to its underlying framework, so they are usable by e.g. the execution host GrShell; so that the user (in contrast to the language implementation targeted by the previous paragraph) can test his/her specifications automatically for improved maintainability; even though scenario tests make more sense than unit tests TBD).
+
+=== Coding bot support ===
+Maybe some example base targeted at ingestion by machine learning (so AI/agentic coding becomes better at writing code in the GrGen languages).
 
 === Basic standalone IDE ===
 Rendering the project layout based on the files and folders, supplying textual editors with language support. Maybe a language server could be used towards this purpose. And supporting project execution with the GGrShell.
