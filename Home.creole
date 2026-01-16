@@ -14,4 +14,4 @@ Its framework supplies advanced features like automatic graph persistence and vi
 
 Further information and the binary distribution downloads are available here: [[GrGen Homepage|https://www.grgen.de]] (old page: [[Old GrGen Homepage|http://www.grgen.net]])
 
-In case you want to participate, you may take a look at the feature ideas listed here: [[FeatureIdeas|FeatureIdeas]].
+In case you want to participate, you may take a look at the feature ideas listed in the todo directory.
